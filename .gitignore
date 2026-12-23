@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+**/build/
+local.properties
+gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystores & secrets
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# Logs / decompile scratch
+*.log
+*.hprof

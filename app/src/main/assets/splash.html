@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="color-scheme" content="dark"/>
+    <title>ION TV</title>
+    <style>
+        /*
+          ION TV · Splash screen
+          Material 3 Expressive redesign — dark blue tonal palette, 28dp surfaces,
+          pill actions, spring-like motion. Colours mirror res/values/colors.xml.
+        */
+        :root {
+            --ion-background: #0B0F16;
+            --ion-surface: #0F141C;
+            --ion-surface-container: #1B202A;
+            --ion-surface-container-high: #252B35;
+            --ion-on-surface: #E1E6F0;
+            --ion-on-surface-variant: #C2C7D6;
+            --ion-outline-variant: #424855;
+            --ion-primary: #A9C7FF;
+            --ion-on-primary: #00315F;
+            --ion-primary-container: #0E4C9A;
+            --ion-on-primary-container: #D6E3FF;
+            --ion-secondary: #84D5C9;
+            --ion-secondary-container: #005048;
+            --ion-tertiary: #FFB59B;
+            --ion-error: #FFB4AB;
+            --ion-error-container: #93000A;
+            --ion-on-error-container: #FFDAD6;
+            --ion-scrim: rgba(0, 0, 0, 0.55);
+            --ion-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+            --ion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            overflow: hidden !important;
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            background-color: var(--ion-background) !important;
+            color: var(--ion-on-surface) !important;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ---------- ambient background ---------- */
+        .backdrop {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .backdrop::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(169, 199, 255, 0.14), transparent 42%),
+                radial-gradient(circle at 82% 88%, rgba(132, 213, 201, 0.10), transparent 46%),
+                linear-gradient(180deg, #0B0F16 0%, #101724 48%, #0B0F16 100%);
+        }
+
+        .backdrop::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(169, 199, 255, 0.07) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: radial-gradient(circle at center, black 10%, transparent 78%);
+            -webkit-mask-image: radial-gradient(circle at center, black 10%, transparent 78%);
+            opacity: 0.8;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(82px);
+            opacity: 0.22;
+            animation: drift 12s ease-in-out infinite;
+        }
+
+        .orb-primary {
+            width: 420px;
+            height: 420px;
+            top: -140px;
+            left: -120px;
+            background: #0E4C9A;
+        }
+
+        .orb-secondary {
+            width: 460px;
+            height: 460px;
+            right: -150px;
+            bottom: -180px;
+            background: #005048;
+            animation-delay: -6s;
+        }
+
+        /* ---------- layout ---------- */
+        main {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .logo-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            animation: floating 5s var(--ion-ease-emphasized) infinite;
+        }
+
+        .logo-glow {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(169, 199, 255, 0.34), transparent 68%);
+            filter: blur(26px);
+        }
+
+        #ion-logo {
+            position: relative;
+            z-index: 2;
+            width: 176px;
+            height: 176px;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+        }
+
+        @media (min-width: 768px) {
+            #ion-logo {
+                width: 240px;
+                height: 240px;
+            }
+        }
+
+        /* ---------- M3 Expressive status surface ---------- */
+        .status-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: min(340px, 88vw);
+            padding: 24px 24px 20px;
+            border-radius: 28px;
+            background: rgba(27, 32, 42, 0.82);
+            border: 1px solid rgba(66, 72, 85, 0.85);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .loading-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(169, 199, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--ion-primary), var(--ion-secondary));
+            transition: width 0.42s var(--ion-ease-emphasized);
+        }
+
+        #version-label {
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--ion-on-surface-variant);
+            opacity: 0.8;
+        }
+
+        #status-detail {
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-align: center;
+            color: var(--ion-primary);
+            transition: opacity 0.2s ease, transform 0.2s var(--ion-ease-emphasized);
+        }
+
+        .footer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--ion-secondary-container);
+            color: var(--ion-secondary);
+        }
+
+        .footer-badge span {
+            font-size: 9px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #A0F2E5;
+        }
+
+        /* ---------- error state ---------- */
+        #error-container {
+            position: relative;
+            z-index: 2;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        #error-container .glass-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 18px;
+            width: min(380px, 88vw);
+            padding: 32px 28px;
+            border-radius: 28px;
+            background: rgba(27, 32, 42, 0.92);
+            border: 1px solid rgba(66, 72, 85, 0.9);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: transform 0.28s var(--ion-ease-spring);
+        }
+
+        .error-icon-wrap {
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--ion-error-container);
+            color: var(--ion-on-error-container);
+            animation: pulse-soft 2.2s ease-in-out infinite;
+        }
+
+        .error-icon-wrap svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        #error-container h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--ion-on-surface);
+        }
+
+        #error-container p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--ion-on-surface-variant);
+            max-width: 280px;
+        }
+
+        #btn-retry {
+            margin-top: 4px;
+            min-width: 148px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: var(--ion-primary);
+            color: var(--ion-on-primary);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            transition: transform 0.18s var(--ion-ease-spring), background 0.18s ease;
+            outline: none;
+        }
+
+        #btn-retry:hover { background: #C7DAFF; }
+        #btn-retry:active { transform: scale(0.94); }
+        #btn-retry:focus-visible {
+            box-shadow: 0 0 0 3px var(--ion-background), 0 0 0 6px var(--ion-primary);
+        }
+
+        /* ---------- motion ---------- */
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(18px, 12px) scale(1.06); }
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.88; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        .animate-shake { animation: shake 0.4s ease; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .orb, .logo-stage, .error-icon-wrap, .loading-bar-fill { animation: none; transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="backdrop">
+        <div class="orb orb-primary"></div>
+        <div class="orb orb-secondary"></div>
+        <div class="absolute"></div>
+    </div>
+
+    <!-- Main loading view -->
+    <main>
+        <div class="logo-stage">
+            <div class="logo-glow"></div>
+            <img id="ion-logo" alt="ION TV" src="logo_transparent.png"/>
+        </div>
+
+        <section class="status-card" aria-live="polite">
+            <div class="loading-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                <div class="loading-bar-fill" id="progress-bar"></div>
+            </div>
+            <div id="version-label">ION TV</div>
+            <div id="status-detail">MENGHUBUNGKAN KE SERVER...</div>
+            <div class="footer-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" fill="currentColor"/>
+                </svg>
+                <span>Secure Connection</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Error view (hidden by default) -->
+    <div id="error-container" style="display: none;" class="hidden">
+        <div class="glass-card">
+            <div class="error-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2 8.82a15 15 0 0 1 20 0M5 12.55a10 10 0 0 1 14 0M8.5 16.11a5 5 0 0 1 7 0M12 20h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <h2>Koneksi Terputus</h2>
+                <p>Tidak dapat terhubung ke server. Periksa koneksi internet Anda dan coba lagi.</p>
+            </div>
+            <button id="btn-retry" type="button">COBA LAGI</button>
+        </div>
+    </div>
+
+    <script>
+        "use strict";
+        var progressBar = document.getElementById('progress-bar');
+        var statusDetail = document.getElementById('status-detail');
+
+        // Localization dictionaries
+        var translations = {
+            id: {
+                connecting: "MENGHUBUNGKAN KE SERVER...",
+                errorTitle: "Koneksi Terputus",
+                errorMsg: "Tidak dapat terhubung ke server. Periksa koneksi internet Anda dan coba lagi.",
+                btnRetry: "COBA LAGI",
+                version: "ION TV",
+                stages: [
+                    { progress: 12, text: "MENGINISIALISASI SISTEM..." },
+                    { progress: 38, text: "OTENTIKASI PENGGUNA..." },
+                    { progress: 65, text: "SINKRONISASI JADWAL TV..." },
+                    { progress: 92, text: "OPTIMASI ALIRAN VIDEO..." },
+                    { progress: 100, text: "SISTEM SIAP" }
+                ]
+            },
+            en: {
+                connecting: "CONNECTING TO SERVER...",
+                errorTitle: "Connection Lost",
+                errorMsg: "Unable to connect to the server. Please check your internet connection and try again.",
+                btnRetry: "TRY AGAIN",
+                version: "ION TV",
+                stages: [
+                    { progress: 12, text: "INITIALIZING SYSTEM..." },
+                    { progress: 38, text: "AUTHENTICATING USER..." },
+                    { progress: 65, text: "SYNCHRONIZING TV SCHEDULE..." },
+                    { progress: 92, text: "OPTIMIZING VIDEO STREAM..." },
+                    { progress: 100, text: "SYSTEM READY" }
+                ]
+            }
+        };
+
+        // Detect device language
+        function getLanguage() {
+            if (typeof Android !== 'undefined' && Android.getDeviceLanguage) {
+                return Android.getDeviceLanguage();
+            }
+            var lang = navigator.language || navigator.userLanguage || "en";
+            var lower = lang.toLowerCase();
+            return lower.indexOf("id") === 0 || lower.indexOf("in") === 0 ? "id" : "en";
+        }
+
+        var activeLang = getLanguage();
+        var t = translations[activeLang] || translations.en;
+        var stages = t.stages;
+
+        // Apply translations initially
+        if (statusDetail) {
+            statusDetail.innerText = t.connecting;
+        }
+        var errorH2 = document.querySelector('#error-container h2');
+        if (errorH2) {
+            errorH2.innerText = t.errorTitle;
+        }
+        var errorP = document.querySelector('#error-container p');
+        if (errorP) {
+            errorP.innerText = t.errorMsg;
+        }
+        var btnRetryEl = document.getElementById('btn-retry');
+        if (btnRetryEl) {
+            btnRetryEl.innerText = t.btnRetry;
+        }
+        var versionLabel = document.getElementById('version-label');
+        if (versionLabel) {
+            versionLabel.innerText = t.version;
+        }
+
+        var currentStage = 0;
+        var isStarted = false;
+
+        function updateProgress(percentage, text) {
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+                var track = progressBar.parentElement;
+                if (track) {
+                    track.setAttribute('aria-valuenow', String(percentage));
+                }
+            }
+            if (statusDetail) {
+                statusDetail.style.opacity = '0';
+                statusDetail.style.transform = 'translateY(4px)';
+                setTimeout(function() {
+                    statusDetail.innerText = text;
+                    statusDetail.style.opacity = '1';
+                    statusDetail.style.transform = 'translateY(0)';
+                }, 50);
+            }
+            if (percentage >= 100) {
+                setTimeout(function() {
+                    if (typeof Android !== 'undefined' && Android.onLoadingComplete) {
+                        Android.onLoadingComplete();
+                    }
+                }, 50);
+            }
+        }
+
+        // JS API used by SplashActivity
+        function startLoading() {
+            if (isStarted) return;
+            isStarted = true;
+            hideError();
+            if (progressBar) {
+                progressBar.style.width = '0%';
+            }
+            if (statusDetail) {
+                statusDetail.innerText = t.connecting;
+            }
+        }
+
+        function showError() {
+            var mainEl = document.querySelector('main');
+            var errorEl = document.getElementById('error-container');
+
+            if (mainEl) {
+                mainEl.style.display = 'none';
+                mainEl.classList.add('hidden');
+            }
+
+            if (errorEl) {
+                errorEl.style.display = 'flex';
+                errorEl.classList.remove('hidden');
+            }
+
+            isStarted = false;
+
+            // Focus on D-pad TV accessibility
+            var retryBtn = document.getElementById('btn-retry');
+            if (retryBtn) {
+                retryBtn.focus();
+            }
+        }
+
+        function hideError() {
+            var mainEl = document.querySelector('main');
+            var errorEl = document.getElementById('error-container');
+
+            if (errorEl) {
+                errorEl.style.display = 'none';
+                errorEl.classList.add('hidden');
+            }
+
+            if (mainEl) {
+                mainEl.style.display = 'flex';
+                mainEl.classList.remove('hidden');
+            }
+        }
+
+        function shakeErrorCard() {
+            var card = document.querySelector('#error-container .glass-card');
+            if (card) {
+                card.classList.add('animate-shake');
+                setTimeout(function() {
+                    card.classList.remove('animate-shake');
+                }, 400);
+            }
+        }
+
+        function setAppVersion(verText) {
+            var el = document.getElementById('version-label');
+            if (el) {
+                el.innerText = verText;
+            }
+        }
+
+        var btnRetry = document.getElementById('btn-retry');
+        if (btnRetry) {
+            btnRetry.addEventListener('click', function() {
+                if (typeof Android !== 'undefined' && Android.retryConnection) {
+                    Android.retryConnection();
+                } else {
+                    // Fallback for browser testing
+                    hideError();
+                    startLoading();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

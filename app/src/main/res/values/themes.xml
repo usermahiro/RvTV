@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      ION TV · Material 3 Expressive theme
+      Parent: Theme.Material3Expressive.Dark.NoActionBar (Material Components 1.14.0)
+      - expressive spring motion tokens (motionSpring*Spatial / *Effects)
+      - expressive shape scale (8dp → 48dp, full pill)
+      - dark tonal colour roles defined in colors.xml
+    -->
+    <style name="Theme.NerbyTV" parent="@style/Theme.Material3Expressive.Dark.NoActionBar">
+        <!-- Window chrome: edge-to-edge dark surface instead of the old pure-black window -->
+        <item name="android:windowBackground">@color/ion_background</item>
+        <item name="android:colorBackground">@color/ion_background</item>
+        <item name="android:statusBarColor">@color/ion_background</item>
+        <item name="android:navigationBarColor">@color/ion_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowAnimationStyle">@style/Animation.IonTV.Activity</item>
+
+        <!-- Primary: electric blue -->
+        <item name="colorPrimary">@color/ion_primary</item>
+        <item name="colorOnPrimary">@color/ion_on_primary</item>
+        <item name="colorPrimaryContainer">@color/ion_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ion_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/ion_inverse_primary</item>
+
+        <!-- Secondary: mint -->
+        <item name="colorSecondary">@color/ion_secondary</item>
+        <item name="colorOnSecondary">@color/ion_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/ion_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ion_on_secondary_container</item>
+
+        <!-- Tertiary: warm coral -->
+        <item name="colorTertiary">@color/ion_tertiary</item>
+        <item name="colorOnTertiary">@color/ion_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/ion_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/ion_on_tertiary_container</item>
+
+        <!-- Error -->
+        <item name="colorError">@color/ion_error</item>
+        <item name="colorOnError">@color/ion_on_error</item>
+        <item name="colorErrorContainer">@color/ion_error_container</item>
+        <item name="colorOnErrorContainer">@color/ion_on_error_container</item>
+
+        <!-- Surfaces & outlines -->
+        <item name="colorSurface">@color/ion_surface</item>
+        <item name="colorSurfaceDim">@color/ion_surface_dim</item>
+        <item name="colorSurfaceBright">@color/ion_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/ion_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/ion_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/ion_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/ion_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/ion_surface_container_highest</item>
+        <item name="colorOnSurface">@color/ion_on_surface</item>
+        <item name="colorSurfaceVariant">@color/ion_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ion_on_surface_variant</item>
+        <item name="colorOutline">@color/ion_outline</item>
+        <item name="colorOutlineVariant">@color/ion_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/ion_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/ion_inverse_on_surface</item>
+
+        <!-- Expressive shape scale (M3 Expressive) -->
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.IonTV.Corner.ExtraSmall</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.IonTV.Corner.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.IonTV.Corner.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.IonTV.Corner.Large</item>
+        <item name="shapeAppearanceCornerLargeIncreased">@style/ShapeAppearance.IonTV.Corner.LargeIncreased</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.IonTV.Corner.ExtraLarge</item>
+        <item name="shapeAppearanceCornerExtraLargeIncreased">@style/ShapeAppearance.IonTV.Corner.ExtraLargeIncreased</item>
+        <item name="shapeAppearanceCornerExtraExtraLarge">@style/ShapeAppearance.IonTV.Corner.ExtraExtraLarge</item>
+
+        <!-- Typography defaults (emphasized M3 Expressive typescale for dialogs & widgets) -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.IonTV.Display</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.IonTV.Headline</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.IonTV.Title</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.IonTV.Title</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.IonTV.Title.Small</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.IonTV.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.IonTV.Body.Small</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.IonTV.Label</item>
+
+        <!-- Component defaults -->
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.IonTV.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.IonTV.AlertDialog</item>
+        <item name="materialCardViewStyle">@style/Widget.IonTV.Card</item>
+        <item name="chipStyle">@style/Widget.IonTV.Chip.Filter</item>
+    </style>
+
+    <!--
+      Custom window dialogs (android.app.Dialog / AlertDialog.Builder with
+      R.style.Theme_NerbyTV_Dialog). Floating, transparent window so the
+      layouts own the rounded M3 Expressive surface.
+    -->
+    <style name="Theme.NerbyTV.Dialog" parent="@style/Theme.Material3Expressive.Dark.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.72</item>
+        <item name="android:windowMinWidthMajor">72%</item>
+        <item name="android:windowMinWidthMinor">88%</item>
+        <item name="android:windowAnimationStyle">@style/Animation.IonTV.Dialog</item>
+        <item name="colorSurface">@color/ion_surface_container_high</item>
+        <item name="colorSurfaceContainerHigh">@color/ion_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/ion_surface_container_highest</item>
+    </style>
+
+    <!-- MaterialAlertDialog used by SplashActivity (VPN warning) -->
+    <style name="ThemeOverlay.IonTV.MaterialAlertDialog" parent="@style/ThemeOverlay.Material3Expressive.MaterialAlertDialog">
+        <item name="colorSurfaceContainerHigh">@color/ion_surface_container_high</item>
+        <item name="colorPrimary">@color/ion_primary</item>
+        <item name="colorOnSurface">@color/ion_on_surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.IonTV.Dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.IonTV.AlertDialog" parent="@style/ThemeOverlay.Material3Expressive.Dialog.Alert">
+        <item name="colorPrimary">@color/ion_primary</item>
+        <item name="colorOnSurface">@color/ion_on_surface</item>
+    </style>
+
+</resources>
