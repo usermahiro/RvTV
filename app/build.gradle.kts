@@ -64,11 +64,11 @@ dependencies {
     implementation(libs.glide)
 
     implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.analytics)
-    implementation(libs.firebase.messaging)
-    implementation(libs.firebase.perf)
-    implementation(libs.firebase.remoteconfig)
-    implementation(libs.firebase.storage)
-    implementation(libs.firebase.sessions)
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-messaging")
+    implementation("com.google.firebase:firebase-perf")
+    implementation("com.google.firebase:firebase-remoteconfig")
+    implementation("com.google.firebase:firebase-storage")
+    implementation("com.google.firebase:firebase-sessions")
     implementation(libs.kotlinx.coroutines.android)
 }
