@@ -17,21 +17,21 @@
         android:layout_marginBottom="16dp"
         android:fontFamily="sans-serif-medium"
         android:text="@string/dialog_select_category"
-        android:textColor="@color/ion_on_surface"
+        android:textColor="@color/rvtv_on_surface"
         android:textSize="22sp"
         android:textStyle="bold" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/ion_outline_variant" />
+        android:background="@color/rvtv_outline_variant" />
 
     <ListView
         android:id="@id/dialog_category_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:divider="@color/ion_outline_variant"
+        android:divider="@color/rvtv_outline_variant"
         android:dividerHeight="1dp"
         android:listSelector="@android:color/transparent"
         android:scrollbars="vertical" />
@@ -39,7 +39,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/ion_outline_variant" />
+        android:background="@color/rvtv_outline_variant" />
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -53,7 +53,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="24dp"
             android:scaleType="fitStart"
-            android:src="@drawable/ic_logo_iontv" />
+            android:src="@drawable/ic_logo_rvtv" />
 
         <TextView
             android:id="@id/btn_dialog_cancel"
@@ -71,7 +71,7 @@
             android:paddingStart="20dp"
             android:paddingEnd="20dp"
             android:text="@string/btn_cancel"
-            android:textColor="@color/ion_on_surface"
+            android:textColor="@color/rvtv_on_surface"
             android:textSize="14sp"
             android:textStyle="bold" />
     </RelativeLayout>

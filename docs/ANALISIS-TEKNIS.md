@@ -2,6 +2,8 @@
 
 Ringkasan temuan dari `ion-tv-1.1.11.apk` (SHA-256 sertifikat penanda tangan: `d14d3e59049e1ee4e5665cb54ee7c55a48089955e5c92ccf1e20c3d983e7429a`).
 
+> Proyek ini di-rebrand menjadi **RvTV** (`com.rvtv`). Identitas APK asli di bawah dipertahankan sebagai catatan riset; implementasi di repo memakai nama RvTV.
+
 ## 1. Identitas APK
 
 | Field | Nilai |
@@ -36,13 +38,24 @@ Ringkasan temuan dari `ion-tv-1.1.11.apk` (SHA-256 sertifikat penanda tangan: `d
 
 ## 4. Native Bridge & Anti-Tamper
 
-`libiontv_secure.so` mengekspor JNI untuk `com.ion.tv.NativeBridge`:
+`libiontv_secure.so` (pengganti Rust: `librvtv_secure.so`) asli mengekspor JNI untuk `com.ion.tv.NativeBridge` (di repo: `com.rvtv.NativeBridge`):
 
-- `getKeyPartA()` — menghasilkan potongan kunci (`abcee4fbc68e56a6` pada build ini).
-- `getCertHashHex()` / `verifyCertHash()` — verifikasi hash sertifikat penanda tangan (pin terhadap SHA-256 di atas).
-- Pemeriksaan anti-debug membaca `/proc/self/status` (`TracerPid`).
+- `getKeyPartA()` — mengembalikan potongan kunci 32 karakter `Y_y7G1R078LcGo1kIVGd2IFP3LGna1MI` saat proses tidak di-trace; mengembalikan string kosong jika `TracerPid` pada `/proc/self/status` tidak nol. Nilai `abcee4fbc68e56a6` yang muncul di beberapa analisis awal adalah nilai decoy dan **tidak pernah** dikembalikan oleh implementasi asli.
+- `verifyCertHash(String)` — `0` untuk `null`/debugger/hash tak dikenal, `1` untuk SHA-256 penanda tangan asli, `2` untuk SHA-256 pin sekunder.
+- `getCertHashHex(int)` — `1` → SHA-256 penanda tangan (`d14d3e59…7429a`), `2` → SHA-256 pin sekunder (`00db4f24…e75bd`), indeks lain atau debugger → string kosong.
 
-`libffmpegJNI.so` menjembatani fungsi FFmpeg.
+Pemeriksaan anti-debug membaca `/proc/self/status` (`TracerPid`) pada ketiga entry point.
+
+`libffmpegJNI.so` menjembatani extension FFmpeg Media3 (`androidx.media3.decoder.ffmpeg.FfmpegLibrary` dan `FfmpegAudioDecoder`): versi library, padding buffer input, ketersediaan decoder, inisialisasi/decode/reset/release konteks `AVCodecContext`, serta channel count/sample rate.
+
+### Rewrite native dalam Rust
+
+Kedua library native asli telah dianalisis dan diganti implementasi Rust di `native/`:
+
+- `native/rvtv-secure` (`librvtv_secure.so`) — implementasi Rust murni (tanpa dependensi selain crate JNI lokal `native/rvtv-jni`) yang mempertahankan semantik dan nama export JNI untuk `com.rvtv.NativeBridge` (`Java_com_rvtv_NativeBridge_*`). Hanya tiga entry point JNI yang diekspor.
+- `native/ffmpeg-jni` (`libffmpegJNI.so`) — bridge JNI Rust yang mengikuti `ffmpeg_jni.cc` Media3 1.5.1 (termasuk `JNI_OnLoad`, cache method `growOutputBuffer`, dan alur resampling). Decoding audio tetap memakai FFmpeg 6.0 C (`libavcodec`, `libavutil`, `libswresample`) yang di-link statis ke dalam `.so`; FFmpeg sendiri bukan bagian yang ditulis ulang.
+- Decoder yang diaktifkan sama dengan APK asli: AAC, MP1/MP2/MP3, AC-3, E-AC-3, DTS, TrueHD/MLP, FLAC, ALAC, PCM mu-law, dan PCM A-law.
+- Script build reproduksibel ada di `scripts/build-ffmpeg.sh` dan `scripts/build-native.sh`; binary `.so` tidak di-commit dan dibangun otomatis oleh `.github/workflows/build.yml`.
 
 ## 5. Kriptografi & Protokol
 
@@ -51,7 +64,7 @@ Ringkasan temuan dari `ion-tv-1.1.11.apk` (SHA-256 sertifikat penanda tangan: `d
 - Konfigurasi remote (JSON) memuat field: `playlist_url`, `key_part_b`, `key_version`, `drm_base_url`, `playlist_token`, `session_url`.
 - Endpoint yang muncul di kode: `view.php`, `session.php`, `portal.php`, `style.php`, `timeshift.php`, `index.drm.php`.
 - URL lain: `https://www.youtube.com/youtubei/v1/player?key=`, `https://saweria.co/iontv`, `https://t.me/ion_tv`.
-- Update APK disimpan sebagai `nerbytv-update.apk` dan dipasang via `FileProvider`.
+- Update APK disimpan sebagai `rvtv-update.apk` dan dipasang via `FileProvider`.
 
 ## 6. Firebase
 
@@ -62,7 +75,7 @@ Ringkasan temuan dari `ion-tv-1.1.11.apk` (SHA-256 sertifikat penanda tangan: `d
 | App ID | `1:201049816903:android:ee85988752301b0c02d662` |
 | Storage bucket | `ion-tv-99e5c.firebasestorage.app` |
 | API key | `AIzaSyBJc4H3MOVYdL03X6flDVuPNwcuMQ1R3jY` |
-| Notification channel | `ion_tv_notifications` |
+| Notification channel | `ion_tv_notifications` (repo: `rvtv_notifications`) |
 
 Remote Config key yang dipakai:
 

@@ -20,7 +20,7 @@
         android:ellipsize="end"
         android:fontFamily="sans-serif-medium"
         android:singleLine="true"
-        android:textColor="@color/ion_on_surface"
+        android:textColor="@color/rvtv_on_surface"
         android:textSize="15sp"
         android:textStyle="bold" />
 
@@ -31,7 +31,7 @@
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
         android:fontFamily="sans-serif-medium"
-        android:textColor="@color/ion_on_surface_variant"
+        android:textColor="@color/rvtv_on_surface_variant"
         android:textSize="12sp"
         android:textStyle="bold" />
 </RelativeLayout>

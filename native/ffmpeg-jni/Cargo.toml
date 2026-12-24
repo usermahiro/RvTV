@@ -1,0 +1,15 @@
+[package]
+name = "ffmpeg-jni"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Rust JNI bridge replacing libffmpegJNI.so from the AndroidX Media3 FFmpeg extension"
+
+[dependencies]
+rvtv-jni = { path = "../rvtv-jni" }
+
+[lib]
+name = "ffmpegJNI"
+crate-type = ["cdylib"]

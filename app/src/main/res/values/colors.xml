@@ -1,70 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-      ION TV · Material 3 Expressive colour scheme (dark, tonal blue + mint + coral)
+      RvTV · Material 3 Expressive colour scheme (dark, tonal blue + mint + coral)
       The palette follows the Material 3 tonal-role model so every component can
       reference a semantic token instead of a hard-coded hex value.
     -->
 
     <!-- Primary: electric blue -->
-    <color name="ion_primary">#A9C7FF</color>
-    <color name="ion_on_primary">#00315F</color>
-    <color name="ion_primary_container">#0E4C9A</color>
-    <color name="ion_on_primary_container">#D6E3FF</color>
-    <color name="ion_inverse_primary">#005BC1</color>
+    <color name="rvtv_primary">#A9C7FF</color>
+    <color name="rvtv_on_primary">#00315F</color>
+    <color name="rvtv_primary_container">#0E4C9A</color>
+    <color name="rvtv_on_primary_container">#D6E3FF</color>
+    <color name="rvtv_inverse_primary">#005BC1</color>
 
     <!-- Secondary: mint / teal -->
-    <color name="ion_secondary">#84D5C9</color>
-    <color name="ion_on_secondary">#003731</color>
-    <color name="ion_secondary_container">#005048</color>
-    <color name="ion_on_secondary_container">#A0F2E5</color>
+    <color name="rvtv_secondary">#84D5C9</color>
+    <color name="rvtv_on_secondary">#003731</color>
+    <color name="rvtv_secondary_container">#005048</color>
+    <color name="rvtv_on_secondary_container">#A0F2E5</color>
 
     <!-- Tertiary: warm coral for EPG, badges and highlights -->
-    <color name="ion_tertiary">#FFB59B</color>
-    <color name="ion_on_tertiary">#5A1B00</color>
-    <color name="ion_tertiary_container">#7E2C0B</color>
-    <color name="ion_on_tertiary_container">#FFDBCF</color>
+    <color name="rvtv_tertiary">#FFB59B</color>
+    <color name="rvtv_on_tertiary">#5A1B00</color>
+    <color name="rvtv_tertiary_container">#7E2C0B</color>
+    <color name="rvtv_on_tertiary_container">#FFDBCF</color>
 
     <!-- Error -->
-    <color name="ion_error">#FFB4AB</color>
-    <color name="ion_on_error">#690005</color>
-    <color name="ion_error_container">#93000A</color>
-    <color name="ion_on_error_container">#FFDAD6</color>
+    <color name="rvtv_error">#FFB4AB</color>
+    <color name="rvtv_on_error">#690005</color>
+    <color name="rvtv_error_container">#93000A</color>
+    <color name="rvtv_on_error_container">#FFDAD6</color>
 
     <!-- Surfaces -->
-    <color name="ion_background">#0B0F16</color>
-    <color name="ion_on_background">#E1E6F0</color>
-    <color name="ion_surface">#0F141C</color>
-    <color name="ion_surface_dim">#0B0F16</color>
-    <color name="ion_surface_bright">#363C46</color>
-    <color name="ion_surface_container_lowest">#0A0E14</color>
-    <color name="ion_surface_container_low">#171C25</color>
-    <color name="ion_surface_container">#1B202A</color>
-    <color name="ion_surface_container_high">#252B35</color>
-    <color name="ion_surface_container_highest">#303640</color>
-    <color name="ion_on_surface">#E1E6F0</color>
-    <color name="ion_on_surface_variant">#C2C7D6</color>
-    <color name="ion_surface_variant">#424855</color>
-    <color name="ion_outline">#8C93A3</color>
-    <color name="ion_outline_variant">#424855</color>
-    <color name="ion_surface_tint">#A9C7FF</color>
-    <color name="ion_inverse_surface">#E1E6F0</color>
-    <color name="ion_inverse_on_surface">#2D313A</color>
-    <color name="ion_scrim">#000000</color>
+    <color name="rvtv_background">#0B0F16</color>
+    <color name="rvtv_on_background">#E1E6F0</color>
+    <color name="rvtv_surface">#0F141C</color>
+    <color name="rvtv_surface_dim">#0B0F16</color>
+    <color name="rvtv_surface_bright">#363C46</color>
+    <color name="rvtv_surface_container_lowest">#0A0E14</color>
+    <color name="rvtv_surface_container_low">#171C25</color>
+    <color name="rvtv_surface_container">#1B202A</color>
+    <color name="rvtv_surface_container_high">#252B35</color>
+    <color name="rvtv_surface_container_highest">#303640</color>
+    <color name="rvtv_on_surface">#E1E6F0</color>
+    <color name="rvtv_on_surface_variant">#C2C7D6</color>
+    <color name="rvtv_surface_variant">#424855</color>
+    <color name="rvtv_outline">#8C93A3</color>
+    <color name="rvtv_outline_variant">#424855</color>
+    <color name="rvtv_surface_tint">#A9C7FF</color>
+    <color name="rvtv_inverse_surface">#E1E6F0</color>
+    <color name="rvtv_inverse_on_surface">#2D313A</color>
+    <color name="rvtv_scrim">#000000</color>
 
     <!-- Semantic extras used by the player chrome -->
-    <color name="ion_player_scrim">#CC000000</color>
-    <color name="ion_player_scrim_soft">#99000000</color>
-    <color name="ion_live">#7BE0B0</color>
-    <color name="ion_live_container">#0C3D2B</color>
-    <color name="ion_gold">#FFD18C</color>
-    <color name="ion_link">#9CC7FF</color>
-    <color name="ion_focus_ring">#D6E3FF</color>
-    <color name="ion_panel_glass">#F21B202A</color>
-    <color name="ion_panel_glass_strong">#F72A303B</color>
-    <color name="ion_text_muted">#8C93A3</color>
-    <color name="ion_track">#33424A58</color>
-    <color name="ion_row_selected">#1FA9C7FF</color>
+    <color name="rvtv_player_scrim">#CC000000</color>
+    <color name="rvtv_player_scrim_soft">#99000000</color>
+    <color name="rvtv_live">#7BE0B0</color>
+    <color name="rvtv_live_container">#0C3D2B</color>
+    <color name="rvtv_gold">#FFD18C</color>
+    <color name="rvtv_link">#9CC7FF</color>
+    <color name="rvtv_focus_ring">#D6E3FF</color>
+    <color name="rvtv_panel_glass">#F21B202A</color>
+    <color name="rvtv_panel_glass_strong">#F72A303B</color>
+    <color name="rvtv_text_muted">#8C93A3</color>
+    <color name="rvtv_track">#33424A58</color>
+    <color name="rvtv_row_selected">#1FA9C7FF</color>
 
     <!-- Launcher / adaptive icon background -->
     <color name="ic_launcher_background">#0B0F16</color>

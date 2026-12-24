@@ -1,0 +1,15 @@
+[package]
+name = "rvtv-secure"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Pure Rust reimplementation of librvtv_secure.so (JNI exports for com.rvtv.NativeBridge)"
+
+[dependencies]
+rvtv-jni = { path = "../rvtv-jni" }
+
+[lib]
+name = "rvtv_secure"
+crate-type = ["cdylib", "rlib"]

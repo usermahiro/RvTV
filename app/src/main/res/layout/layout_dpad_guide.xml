@@ -31,7 +31,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="▲"
-                android:textColor="@color/ion_on_surface"
+                android:textColor="@color/rvtv_on_surface"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -39,7 +39,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dpad_guide_channel"
-                android:textColor="@color/ion_on_surface_variant"
+                android:textColor="@color/rvtv_on_surface_variant"
                 android:textSize="7sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -57,7 +57,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dpad_guide_channel"
-                android:textColor="@color/ion_on_surface_variant"
+                android:textColor="@color/rvtv_on_surface_variant"
                 android:textSize="7sp"
                 android:textStyle="bold" />
 
@@ -65,7 +65,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="▼"
-                android:textColor="@color/ion_on_surface"
+                android:textColor="@color/rvtv_on_surface"
                 android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -83,7 +83,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="◄"
-                android:textColor="@color/ion_on_surface"
+                android:textColor="@color/rvtv_on_surface"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -91,7 +91,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dpad_guide_list_ch"
-                android:textColor="@color/ion_on_surface_variant"
+                android:textColor="@color/rvtv_on_surface_variant"
                 android:textSize="7sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -109,7 +109,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="►"
-                android:textColor="@color/ion_on_surface"
+                android:textColor="@color/rvtv_on_surface"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -117,7 +117,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dpad_guide_setting"
-                android:textColor="@color/ion_on_surface_variant"
+                android:textColor="@color/rvtv_on_surface_variant"
                 android:textSize="7sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -134,7 +134,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="OK"
-                android:textColor="@color/ion_on_primary_container"
+                android:textColor="@color/rvtv_on_primary_container"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -142,7 +142,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dpad_guide_select"
-                android:textColor="@color/ion_on_primary_container"
+                android:textColor="@color/rvtv_on_primary_container"
                 android:textSize="7sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -170,7 +170,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="↶ "
-                android:textColor="@color/ion_on_surface"
+                android:textColor="@color/rvtv_on_surface"
                 android:textSize="10sp"
                 android:textStyle="bold" />
 
@@ -178,7 +178,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dpad_guide_back"
-                android:textColor="@color/ion_on_surface"
+                android:textColor="@color/rvtv_on_surface"
                 android:textSize="10sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -188,7 +188,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="1dp"
             android:text="@string/dpad_guide_exit_hint"
-            android:textColor="@color/ion_on_surface_variant"
+            android:textColor="@color/rvtv_on_surface_variant"
             android:textSize="7sp" />
     </LinearLayout>
 </LinearLayout>

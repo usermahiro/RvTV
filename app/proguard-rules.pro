@@ -1,5 +1,5 @@
 # Native bridge methods are called from JNI and must keep their names.
--keep class com.ion.tv.NativeBridge { *; }
+-keep class com.rvtv.NativeBridge { *; }
 
 # WebView JavaScript interfaces.
 -keepclassmembers class * {

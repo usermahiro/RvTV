@@ -2,20 +2,20 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape>
-            <solid android:color="@color/ion_surface_container_highest" />
-            <stroke android:width="2dp" android:color="@color/ion_focus_ring" />
+            <solid android:color="@color/rvtv_surface_container_highest" />
+            <stroke android:width="2dp" android:color="@color/rvtv_focus_ring" />
             <corners android:radius="999dp" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape>
-            <solid android:color="@color/ion_primary_container" />
+            <solid android:color="@color/rvtv_primary_container" />
             <corners android:radius="999dp" />
         </shape>
     </item>
     <item>
         <shape>
-            <solid android:color="@color/ion_surface_container_highest" />
+            <solid android:color="@color/rvtv_surface_container_highest" />
             <corners android:radius="999dp" />
         </shape>
     </item>

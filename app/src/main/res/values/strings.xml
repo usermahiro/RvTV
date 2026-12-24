@@ -3,7 +3,7 @@
     <string name="announcement_coffee_label">Buy Me a Coffee:</string>
     <string name="announcement_default_title">Announcement</string>
     <string name="announcement_saweria_label">Donation (Saweria):</string>
-    <string name="app_name">ion tv</string>
+    <string name="app_name">RvTV</string>
     <string name="aspect_normal">Normal</string>
     <string name="aspect_stretch">Stretch</string>
     <string name="aspect_zoom">Zoom</string>
@@ -28,7 +28,7 @@
     <string name="btn_yes">Yes</string>
     <string name="btn_yes_caps">YES</string>
     <string name="decoder_changed">Decoder changed to: %s</string>
-    <string name="dialog_about_desc">The ion TV application can be used on Android TV, Smartphones, and Tablets. Support us to keep it free and ad-free!</string>
+    <string name="dialog_about_desc">The RvTV application can be used on Android TV, Smartphones, and Tablets. Support us to keep it free and ad-free!</string>
     <string name="dialog_about_donate">Donate via Saweria:</string>
     <string name="dialog_about_join">Join Community:</string>
     <string name="dialog_about_title">Information &amp; Support</string>

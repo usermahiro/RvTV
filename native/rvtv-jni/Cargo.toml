@@ -1,0 +1,12 @@
+[package]
+name = "rvtv-jni"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Minimal, dependency-free JNI ABI bindings shared by the Rust native libraries"
+
+[lib]
+name = "rvtv_jni"
+crate-type = ["rlib"]

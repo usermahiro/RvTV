@@ -21,7 +21,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="start|center_vertical"
             android:fontFamily="sans-serif-medium"
-            android:textColor="@color/ion_on_surface"
+            android:textColor="@color/rvtv_on_surface"
             android:textSize="14sp" />
 
         <ImageView
@@ -31,7 +31,7 @@
             android:layout_gravity="end|center_vertical"
             android:src="@drawable/ic_check_box"
             android:visibility="gone"
-            app:tint="@color/ion_primary" />
+            app:tint="@color/rvtv_primary" />
     </FrameLayout>
 
     <View

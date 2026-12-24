@@ -22,3 +22,13 @@ keystore.properties
 # Logs / decompile scratch
 *.log
 *.hprof
+
+# Native build artifacts
+native/target/
+native/.cache/
+native/ffmpeg-libs/
+native/**/Cargo.lock
+!native/Cargo.lock
+
+# Native libraries are built from source (scripts/build-native.sh / CI)
+app/src/main/jniLibs/

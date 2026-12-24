@@ -4,34 +4,34 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <meta name="color-scheme" content="dark"/>
-    <title>ION TV</title>
+    <title>RvTV</title>
     <style>
         /*
-          ION TV · Splash screen
+          RvTV · Splash screen
           Material 3 Expressive redesign — dark blue tonal palette, 28dp surfaces,
           pill actions, spring-like motion. Colours mirror res/values/colors.xml.
         */
         :root {
-            --ion-background: #0B0F16;
-            --ion-surface: #0F141C;
-            --ion-surface-container: #1B202A;
-            --ion-surface-container-high: #252B35;
-            --ion-on-surface: #E1E6F0;
-            --ion-on-surface-variant: #C2C7D6;
-            --ion-outline-variant: #424855;
-            --ion-primary: #A9C7FF;
-            --ion-on-primary: #00315F;
-            --ion-primary-container: #0E4C9A;
-            --ion-on-primary-container: #D6E3FF;
-            --ion-secondary: #84D5C9;
-            --ion-secondary-container: #005048;
-            --ion-tertiary: #FFB59B;
-            --ion-error: #FFB4AB;
-            --ion-error-container: #93000A;
-            --ion-on-error-container: #FFDAD6;
-            --ion-scrim: rgba(0, 0, 0, 0.55);
-            --ion-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
-            --ion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --rvtv-background: #0B0F16;
+            --rvtv-surface: #0F141C;
+            --rvtv-surface-container: #1B202A;
+            --rvtv-surface-container-high: #252B35;
+            --rvtv-on-surface: #E1E6F0;
+            --rvtv-on-surface-variant: #C2C7D6;
+            --rvtv-outline-variant: #424855;
+            --rvtv-primary: #A9C7FF;
+            --rvtv-on-primary: #00315F;
+            --rvtv-primary-container: #0E4C9A;
+            --rvtv-on-primary-container: #D6E3FF;
+            --rvtv-secondary: #84D5C9;
+            --rvtv-secondary-container: #005048;
+            --rvtv-tertiary: #FFB59B;
+            --rvtv-error: #FFB4AB;
+            --rvtv-error-container: #93000A;
+            --rvtv-on-error-container: #FFDAD6;
+            --rvtv-scrim: rgba(0, 0, 0, 0.55);
+            --rvtv-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+            --rvtv-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         * { box-sizing: border-box; }
@@ -45,8 +45,8 @@
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
-            background-color: var(--ion-background) !important;
-            color: var(--ion-on-surface) !important;
+            background-color: var(--rvtv-background) !important;
+            color: var(--rvtv-on-surface) !important;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
             display: flex;
             flex-direction: column;
@@ -129,7 +129,7 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 28px;
-            animation: floating 5s var(--ion-ease-emphasized) infinite;
+            animation: floating 5s var(--rvtv-ease-emphasized) infinite;
         }
 
         .logo-glow {
@@ -141,7 +141,7 @@
             filter: blur(26px);
         }
 
-        #ion-logo {
+        #rvtv-logo {
             position: relative;
             z-index: 2;
             width: 176px;
@@ -151,7 +151,7 @@
         }
 
         @media (min-width: 768px) {
-            #ion-logo {
+            #rvtv-logo {
                 width: 240px;
                 height: 240px;
             }
@@ -186,8 +186,8 @@
             height: 100%;
             width: 0%;
             border-radius: 999px;
-            background: linear-gradient(90deg, var(--ion-primary), var(--ion-secondary));
-            transition: width 0.42s var(--ion-ease-emphasized);
+            background: linear-gradient(90deg, var(--rvtv-primary), var(--rvtv-secondary));
+            transition: width 0.42s var(--rvtv-ease-emphasized);
         }
 
         #version-label {
@@ -195,7 +195,7 @@
             letter-spacing: 0.22em;
             text-transform: uppercase;
             font-weight: 700;
-            color: var(--ion-on-surface-variant);
+            color: var(--rvtv-on-surface-variant);
             opacity: 0.8;
         }
 
@@ -205,8 +205,8 @@
             text-transform: uppercase;
             font-weight: 700;
             text-align: center;
-            color: var(--ion-primary);
-            transition: opacity 0.2s ease, transform 0.2s var(--ion-ease-emphasized);
+            color: var(--rvtv-primary);
+            transition: opacity 0.2s ease, transform 0.2s var(--rvtv-ease-emphasized);
         }
 
         .footer-badge {
@@ -216,8 +216,8 @@
             margin-top: 4px;
             padding: 6px 14px;
             border-radius: 999px;
-            background: var(--ion-secondary-container);
-            color: var(--ion-secondary);
+            background: var(--rvtv-secondary-container);
+            color: var(--rvtv-secondary);
         }
 
         .footer-badge span {
@@ -253,7 +253,7 @@
             box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            transition: transform 0.28s var(--ion-ease-spring);
+            transition: transform 0.28s var(--rvtv-ease-spring);
         }
 
         .error-icon-wrap {
@@ -263,8 +263,8 @@
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            background: var(--ion-error-container);
-            color: var(--ion-on-error-container);
+            background: var(--rvtv-error-container);
+            color: var(--rvtv-on-error-container);
             animation: pulse-soft 2.2s ease-in-out infinite;
         }
 
@@ -278,14 +278,14 @@
             font-size: 22px;
             font-weight: 700;
             letter-spacing: -0.01em;
-            color: var(--ion-on-surface);
+            color: var(--rvtv-on-surface);
         }
 
         #error-container p {
             margin: 0;
             font-size: 13px;
             line-height: 1.55;
-            color: var(--ion-on-surface-variant);
+            color: var(--rvtv-on-surface-variant);
             max-width: 280px;
         }
 
@@ -296,19 +296,19 @@
             border-radius: 999px;
             border: none;
             cursor: pointer;
-            background: var(--ion-primary);
-            color: var(--ion-on-primary);
+            background: var(--rvtv-primary);
+            color: var(--rvtv-on-primary);
             font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.06em;
-            transition: transform 0.18s var(--ion-ease-spring), background 0.18s ease;
+            transition: transform 0.18s var(--rvtv-ease-spring), background 0.18s ease;
             outline: none;
         }
 
         #btn-retry:hover { background: #C7DAFF; }
         #btn-retry:active { transform: scale(0.94); }
         #btn-retry:focus-visible {
-            box-shadow: 0 0 0 3px var(--ion-background), 0 0 0 6px var(--ion-primary);
+            box-shadow: 0 0 0 3px var(--rvtv-background), 0 0 0 6px var(--rvtv-primary);
         }
 
         /* ---------- motion ---------- */
@@ -353,14 +353,14 @@
     <main>
         <div class="logo-stage">
             <div class="logo-glow"></div>
-            <img id="ion-logo" alt="ION TV" src="logo_transparent.png"/>
+            <img id="rvtv-logo" alt="RvTV" src="logo_transparent.png"/>
         </div>
 
         <section class="status-card" aria-live="polite">
             <div class="loading-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100">
                 <div class="loading-bar-fill" id="progress-bar"></div>
             </div>
-            <div id="version-label">ION TV</div>
+            <div id="version-label">RvTV</div>
             <div id="status-detail">MENGHUBUNGKAN KE SERVER...</div>
             <div class="footer-badge">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -400,7 +400,7 @@
                 errorTitle: "Koneksi Terputus",
                 errorMsg: "Tidak dapat terhubung ke server. Periksa koneksi internet Anda dan coba lagi.",
                 btnRetry: "COBA LAGI",
-                version: "ION TV",
+                version: "RvTV",
                 stages: [
                     { progress: 12, text: "MENGINISIALISASI SISTEM..." },
                     { progress: 38, text: "OTENTIKASI PENGGUNA..." },
@@ -414,7 +414,7 @@
                 errorTitle: "Connection Lost",
                 errorMsg: "Unable to connect to the server. Please check your internet connection and try again.",
                 btnRetry: "TRY AGAIN",
-                version: "ION TV",
+                version: "RvTV",
                 stages: [
                     { progress: 12, text: "INITIALIZING SYSTEM..." },
                     { progress: 38, text: "AUTHENTICATING USER..." },

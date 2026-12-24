@@ -4,13 +4,13 @@
         <layer-list>
             <item>
                 <shape>
-                    <solid android:color="@color/ion_error_container" />
+                    <solid android:color="@color/rvtv_error_container" />
                     <corners android:radius="999dp" />
                 </shape>
             </item>
             <item android:id="@id/pulse_stroke">
                 <shape>
-                    <stroke android:width="2dp" android:color="@color/ion_error" />
+                    <stroke android:width="2dp" android:color="@color/rvtv_error" />
                     <corners android:radius="999dp" />
                 </shape>
             </item>
@@ -18,7 +18,7 @@
     </item>
     <item android:state_pressed="true">
         <shape>
-            <solid android:color="@color/ion_error_container" />
+            <solid android:color="@color/rvtv_error_container" />
             <corners android:radius="999dp" />
         </shape>
     </item>

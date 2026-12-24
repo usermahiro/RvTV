@@ -14,7 +14,7 @@
         android:layout_marginBottom="16dp"
         android:fontFamily="sans-serif-medium"
         android:text="@string/announcement_default_title"
-        android:textColor="@color/ion_on_surface"
+        android:textColor="@color/rvtv_on_surface"
         android:textSize="24sp"
         android:textStyle="bold" />
 
@@ -38,7 +38,7 @@
                 android:layout_marginBottom="16dp"
                 android:lineSpacingMultiplier="1.25"
                 android:text="Keterangan pengumuman..."
-                android:textColor="@color/ion_on_surface_variant"
+                android:textColor="@color/rvtv_on_surface_variant"
                 android:textSize="14sp" />
 
             <TextView
@@ -48,7 +48,7 @@
                 android:letterSpacing="0.08"
                 android:text="@string/announcement_saweria_label"
                 android:textAllCaps="true"
-                android:textColor="@color/ion_on_surface_variant"
+                android:textColor="@color/rvtv_on_surface_variant"
                 android:textSize="11sp" />
 
             <TextView
@@ -58,7 +58,7 @@
                 android:layout_marginBottom="12dp"
                 android:fontFamily="sans-serif-medium"
                 android:text="saweria.co/bittv"
-                android:textColor="@color/ion_on_surface"
+                android:textColor="@color/rvtv_on_surface"
                 android:textSize="14sp" />
 
             <TextView
@@ -68,7 +68,7 @@
                 android:letterSpacing="0.08"
                 android:text="@string/announcement_coffee_label"
                 android:textAllCaps="true"
-                android:textColor="@color/ion_on_surface_variant"
+                android:textColor="@color/rvtv_on_surface_variant"
                 android:textSize="11sp" />
 
             <TextView
@@ -77,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
                 android:text="buymeacoffee.com/duktek"
-                android:textColor="@color/ion_on_surface"
+                android:textColor="@color/rvtv_on_surface"
                 android:textSize="14sp" />
         </LinearLayout>
 
@@ -118,7 +118,7 @@
             android:paddingEnd="24dp"
             android:paddingBottom="12dp"
             android:text="@string/btn_close"
-            android:textColor="@color/ion_primary"
+            android:textColor="@color/rvtv_primary"
             android:textSize="15sp"
             android:textStyle="bold" />
     </RelativeLayout>

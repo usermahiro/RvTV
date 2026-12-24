@@ -4,57 +4,57 @@
     <!-- ============================================================
          Shape scale · Material 3 Expressive
          ============================================================ -->
-    <style name="ShapeAppearance.IonTV.Corner.ExtraSmall" parent="">
+    <style name="ShapeAppearance.RvTV.Corner.ExtraSmall" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">8dp</item>
     </style>
 
-    <style name="ShapeAppearance.IonTV.Corner.Small" parent="">
+    <style name="ShapeAppearance.RvTV.Corner.Small" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">12dp</item>
     </style>
 
-    <style name="ShapeAppearance.IonTV.Corner.Medium" parent="">
+    <style name="ShapeAppearance.RvTV.Corner.Medium" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
     </style>
 
-    <style name="ShapeAppearance.IonTV.Corner.Large" parent="">
+    <style name="ShapeAppearance.RvTV.Corner.Large" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">20dp</item>
     </style>
 
-    <style name="ShapeAppearance.IonTV.Corner.LargeIncreased" parent="">
+    <style name="ShapeAppearance.RvTV.Corner.LargeIncreased" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">24dp</item>
     </style>
 
-    <style name="ShapeAppearance.IonTV.Corner.ExtraLarge" parent="">
+    <style name="ShapeAppearance.RvTV.Corner.ExtraLarge" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">28dp</item>
     </style>
 
-    <style name="ShapeAppearance.IonTV.Corner.ExtraLargeIncreased" parent="">
+    <style name="ShapeAppearance.RvTV.Corner.ExtraLargeIncreased" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">32dp</item>
     </style>
 
-    <style name="ShapeAppearance.IonTV.Corner.ExtraExtraLarge" parent="">
+    <style name="ShapeAppearance.RvTV.Corner.ExtraExtraLarge" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">48dp</item>
     </style>
 
-    <style name="ShapeAppearanceOverlay.IonTV.Dialog" parent="">
+    <style name="ShapeAppearanceOverlay.RvTV.Dialog" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">28dp</item>
     </style>
 
-    <style name="ShapeAppearanceOverlay.IonTV.Card" parent="">
+    <style name="ShapeAppearanceOverlay.RvTV.Card" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">20dp</item>
     </style>
 
-    <style name="ShapeAppearanceOverlay.IonTV.Chip" parent="">
+    <style name="ShapeAppearanceOverlay.RvTV.Chip" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
@@ -62,62 +62,62 @@
     <!-- ============================================================
          Typography · Material 3 Expressive typescale (emphasized)
          ============================================================ -->
-    <style name="TextAppearance.IonTV.Display" parent="TextAppearance.Material3.DisplayMedium.Emphasized">
-        <item name="android:textColor">@color/ion_on_surface</item>
+    <style name="TextAppearance.RvTV.Display" parent="TextAppearance.Material3.DisplayMedium.Emphasized">
+        <item name="android:textColor">@color/rvtv_on_surface</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
 
-    <style name="TextAppearance.IonTV.Headline" parent="TextAppearance.Material3.HeadlineMedium.Emphasized">
-        <item name="android:textColor">@color/ion_on_surface</item>
+    <style name="TextAppearance.RvTV.Headline" parent="TextAppearance.Material3.HeadlineMedium.Emphasized">
+        <item name="android:textColor">@color/rvtv_on_surface</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 
-    <style name="TextAppearance.IonTV.Title" parent="TextAppearance.Material3.TitleLarge.Emphasized">
-        <item name="android:textColor">@color/ion_on_surface</item>
+    <style name="TextAppearance.RvTV.Title" parent="TextAppearance.Material3.TitleLarge.Emphasized">
+        <item name="android:textColor">@color/rvtv_on_surface</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 
-    <style name="TextAppearance.IonTV.Title.Small" parent="TextAppearance.Material3.TitleMedium.Emphasized">
-        <item name="android:textColor">@color/ion_on_surface</item>
+    <style name="TextAppearance.RvTV.Title.Small" parent="TextAppearance.Material3.TitleMedium.Emphasized">
+        <item name="android:textColor">@color/rvtv_on_surface</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 
-    <style name="TextAppearance.IonTV.Body" parent="TextAppearance.Material3.BodyLarge">
-        <item name="android:textColor">@color/ion_on_surface_variant</item>
+    <style name="TextAppearance.RvTV.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/rvtv_on_surface_variant</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 
-    <style name="TextAppearance.IonTV.Body.Small" parent="TextAppearance.Material3.BodyMedium">
-        <item name="android:textColor">@color/ion_on_surface_variant</item>
+    <style name="TextAppearance.RvTV.Body.Small" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/rvtv_on_surface_variant</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 
-    <style name="TextAppearance.IonTV.Label" parent="TextAppearance.Material3.LabelLarge.Emphasized">
-        <item name="android:textColor">@color/ion_on_surface</item>
+    <style name="TextAppearance.RvTV.Label" parent="TextAppearance.Material3.LabelLarge.Emphasized">
+        <item name="android:textColor">@color/rvtv_on_surface</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
 
     <!-- ============================================================
          Component defaults
          ============================================================ -->
-    <style name="Widget.IonTV.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardBackgroundColor">@color/ion_surface_container_high</item>
+    <style name="Widget.RvTV.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/rvtv_surface_container_high</item>
         <item name="cardCornerRadius">20dp</item>
         <item name="cardElevation">0dp</item>
-        <item name="strokeColor">@color/ion_outline_variant</item>
+        <item name="strokeColor">@color/rvtv_outline_variant</item>
         <item name="strokeWidth">1dp</item>
     </style>
 
-    <style name="Widget.IonTV.Chip.Filter" parent="Widget.Material3.Chip.Filter">
-        <item name="shapeAppearance">@style/ShapeAppearance.IonTV.Corner.Full</item>
-        <item name="chipBackgroundColor">@color/ion_chip_bg</item>
-        <item name="chipStrokeColor">@color/ion_chip_stroke</item>
+    <style name="Widget.RvTV.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="shapeAppearance">@style/ShapeAppearance.RvTV.Corner.Full</item>
+        <item name="chipBackgroundColor">@color/rvtv_chip_bg</item>
+        <item name="chipStrokeColor">@color/rvtv_chip_stroke</item>
         <item name="chipStrokeWidth">1dp</item>
-        <item name="android:textColor">@color/ion_chip_text</item>
+        <item name="android:textColor">@color/rvtv_chip_text</item>
     </style>
 
-    <style name="ShapeAppearance.IonTV.Corner.Full" parent="">
+    <style name="ShapeAppearance.RvTV.Corner.Full" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
@@ -125,12 +125,12 @@
     <!-- ============================================================
          Motion · dialog & activity transitions
          ============================================================ -->
-    <style name="Animation.IonTV.Dialog" parent="@android:style/Animation.Dialog">
+    <style name="Animation.RvTV.Dialog" parent="@android:style/Animation.Dialog">
         <item name="android:windowEnterAnimation">@anim/dialog_enter</item>
         <item name="android:windowExitAnimation">@anim/dialog_exit</item>
     </style>
 
-    <style name="Animation.IonTV.Activity" parent="@android:style/Animation.Activity">
+    <style name="Animation.RvTV.Activity" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@android:anim/fade_in</item>
         <item name="android:activityOpenExitAnimation">@android:anim/fade_out</item>
         <item name="android:activityCloseEnterAnimation">@android:anim/fade_in</item>

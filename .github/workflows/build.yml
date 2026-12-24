@@ -1,0 +1,153 @@
+name: Build RvTV
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ANDROID_API: "24"
+  NDK_VERSION: "27.2.12479018"
+  GRADLE_VERSION: "8.11.1"
+
+jobs:
+  native:
+    name: Build FFmpeg + Rust libraries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends make xz-utils curl
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: >-
+            aarch64-linux-android,
+            armv7-linux-androideabi,
+            i686-linux-android,
+            x86_64-linux-android
+
+      - name: Cache Cargo registry and FFmpeg source
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            native/.cache/ffmpeg/ffmpeg-6.0.tar.xz
+          key: ${{ runner.os }}-ffmpeg-6.0-rust-${{ hashFiles('native/Cargo.lock') }}
+
+      - name: Set up Android SDK and NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: >-
+            ndk;${{ env.NDK_VERSION }}
+
+      - name: Export NDK path
+        run: |
+          NDK_DIR="${ANDROID_SDK_ROOT}/ndk/${NDK_VERSION}"
+          test -d "${NDK_DIR}"
+          echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "${GITHUB_ENV}"
+
+      - name: Build FFmpeg 6.0 static libraries (4 ABIs)
+        run: bash scripts/build-ffmpeg.sh
+
+      - name: Build Rust libraries (4 ABIs)
+        run: bash scripts/build-native.sh
+
+      - name: Run host unit tests
+        working-directory: native
+        run: cargo test --locked -p rvtv-jni -p rvtv-secure
+
+      - name: Verify exported JNI symbols and dependencies
+        run: |
+          set -euo pipefail
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            secure="app/src/main/jniLibs/${abi}/librvtv_secure.so"
+            ffmpeg="app/src/main/jniLibs/${abi}/libffmpegJNI.so"
+            test -f "${secure}"
+            test -f "${ffmpeg}"
+
+            for sym in \
+              Java_com_rvtv_NativeBridge_getKeyPartA \
+              Java_com_rvtv_NativeBridge_verifyCertHash \
+              Java_com_rvtv_NativeBridge_getCertHashHex; do
+              nm -D --defined-only "${secure}" | grep -q "${sym}"
+            done
+
+            for sym in \
+              JNI_OnLoad \
+              Java_androidx_media3_decoder_ffmpeg_FfmpegLibrary_ffmpegGetVersion \
+              Java_androidx_media3_decoder_ffmpeg_FfmpegLibrary_ffmpegGetInputBufferPaddingSize \
+              Java_androidx_media3_decoder_ffmpeg_FfmpegLibrary_ffmpegHasDecoder \
+              Java_androidx_media3_decoder_ffmpeg_FfmpegAudioDecoder_ffmpegInitialize \
+              Java_androidx_media3_decoder_ffmpeg_FfmpegAudioDecoder_ffmpegDecode \
+              Java_androidx_media3_decoder_ffmpeg_FfmpegAudioDecoder_ffmpegGetChannelCount \
+              Java_androidx_media3_decoder_ffmpeg_FfmpegAudioDecoder_ffmpegGetSampleRate \
+              Java_androidx_media3_decoder_ffmpeg_FfmpegAudioDecoder_ffmpegReset \
+              Java_androidx_media3_decoder_ffmpeg_FfmpegAudioDecoder_ffmpegRelease; do
+              nm -D --defined-only "${ffmpeg}" | grep -q "${sym}"
+            done
+
+            readelf -h "${secure}" "${ffmpeg}" >/dev/null
+            readelf -d "${ffmpeg}" | grep -q 'NEEDED.*liblog.so'
+            echo "verified ${abi}"
+          done
+
+      - name: Upload native libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: rvtv-native-libs
+          path: app/src/main/jniLibs
+          if-no-files-found: error
+          retention-days: 7
+
+  apk:
+    name: Build APK
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: >-
+            platform-tools,
+            platforms;android-35,
+            build-tools;35.0.0
+
+      - name: Download native libraries artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: rvtv-native-libs
+          path: app/src/main/jniLibs
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: Assemble debug APK
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: rvtv-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7

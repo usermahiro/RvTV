@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ION-TV"
+rootProject.name = "RvTV"
 include(":app")

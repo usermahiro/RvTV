@@ -4,12 +4,12 @@
     <dimen name="focus_stroke_width">2dp</dimen>
 
     <!-- Layout rhythm -->
-    <dimen name="ion_screen_padding">24dp</dimen>
-    <dimen name="ion_panel_padding">20dp</dimen>
-    <dimen name="ion_item_gap">8dp</dimen>
-    <dimen name="ion_corner_xs">8dp</dimen>
-    <dimen name="ion_corner_s">12dp</dimen>
-    <dimen name="ion_corner_m">16dp</dimen>
-    <dimen name="ion_corner_l">20dp</dimen>
-    <dimen name="ion_corner_xl">28dp</dimen>
+    <dimen name="rvtv_screen_padding">24dp</dimen>
+    <dimen name="rvtv_panel_padding">20dp</dimen>
+    <dimen name="rvtv_item_gap">8dp</dimen>
+    <dimen name="rvtv_corner_xs">8dp</dimen>
+    <dimen name="rvtv_corner_s">12dp</dimen>
+    <dimen name="rvtv_corner_m">16dp</dimen>
+    <dimen name="rvtv_corner_l">20dp</dimen>
+    <dimen name="rvtv_corner_xl">28dp</dimen>
 </resources>

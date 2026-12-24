@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.ion.tv"
+    namespace = "com.rvtv"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.ion.tv"
+        applicationId = "com.rvtv"
         minSdk = 24
         targetSdk = 34
         versionCode = 22

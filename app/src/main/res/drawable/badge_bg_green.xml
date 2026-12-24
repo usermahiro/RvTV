@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" >
-    <solid android:color="@color/ion_live_container" />
-    <stroke android:width="1dp" android:color="@color/ion_live" />
+    <solid android:color="@color/rvtv_live_container" />
+    <stroke android:width="1dp" android:color="@color/rvtv_live" />
     <corners android:radius="10dp" />
 </shape>
