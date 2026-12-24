@@ -67,7 +67,7 @@ dependencies {
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-messaging")
     implementation("com.google.firebase:firebase-perf")
-    implementation("com.google.firebase:firebase-remoteconfig")
+    implementation("com.google.firebase:firebase-config")
     implementation("com.google.firebase:firebase-storage")
     implementation("com.google.firebase:firebase-sessions")
     implementation(libs.kotlinx.coroutines.android)
